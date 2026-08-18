@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AyurVeda Pro — India's Premium Ayurvedic Products Store</title>
+  <meta name="description" content="Discover authentic Ayurvedic products, ancient herbs, and natural wellness solutions from certified Indian manufacturers. Shop Ashwagandha, Triphala, Brahmi, and 200+ premium products.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 40%, var(--dark-3) 70%, #2a1f0d 100%);
+      display: flex; align-items: center; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(26,74,46,0.3) 0%, transparent 50%);
+    }
+    .hero-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .hero-content { position: relative; z-index: 2; padding: 120px 0 80px; }
+    .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold-light); padding: 8px 20px; border-radius: 50px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 24px; animation: fadeDown 0.6s ease;
+    }
+    .hero-title {
+      font-family: var(--font-heading); font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800; color: var(--white); line-height: 1.1; margin-bottom: 24px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-title .line-gold { color: var(--gold); display: block; }
+    .hero-title .line-saffron { color: var(--saffron); }
+    .hero-desc {
+      font-size: 1.1rem; color: rgba(255,255,255,0.75); max-width: 520px;
+      margin-bottom: 40px; animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.7s 0.6s ease both; }
+    .hero-stats { display: flex; gap: 32px; margin-top: 48px; animation: fadeUp 0.7s 0.8s ease both; }
+    .hero-stat .num { font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700; color: var(--gold); }
+    .hero-stat .lbl { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+    .hero-visual { position: relative; animation: fadeLeft 0.8s 0.3s ease both; }
+    .hero-circle {
+      width: 480px; height: 480px; border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.15) 0%, rgba(26,74,46,0.1) 50%, transparent 70%);
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center; position: relative;
+      margin: 0 auto;
+    }
+    .hero-circle::before {
+      content: ''; position: absolute;
+      width: 340px; height: 340px; border-radius: 50%;
+      border: 1px dashed rgba(201,168,76,0.3);
+      animation: rotate 30s linear infinite;
+    }
+    .hero-center-emoji { font-size: 8rem; animation: float 5s ease-in-out infinite; }
+    .orbit-item {
+      position: absolute; width: 64px; height: 64px; border-radius: 50%;
+      background: rgba(255,255,255,0.08); backdrop-filter: blur(10px);
+      border: 1px solid rgba(201,168,76,0.25);
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+    }
+    .orbit-1 { top: 10%; left: 50%; transform: translateX(-50%); animation: float 3s ease-in-out infinite; }
+    .orbit-2 { top: 50%; right: 2%; animation: float 4s ease-in-out infinite 0.5s; }
+    .orbit-3 { bottom: 10%; left: 50%; transform: translateX(-50%); animation: float 3.5s ease-in-out infinite 1s; }
+    .orbit-4 { top: 50%; left: 2%; animation: float 4.5s ease-in-out infinite 1.5s; }
+
+    /* MARQUEE */
+    .marquee-bar {
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+      padding: 14px 0; overflow: hidden; white-space: nowrap;
+    }
+    .marquee-inner { display: inline-flex; gap: 48px; animation: scrollLeft 25s linear infinite; }
+    @keyframes scrollLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-item { font-size: 0.85rem; font-weight: 600; color: var(--dark); letter-spacing: 1px; }
+
+    /* CATEGORIES */
+    .categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .cat-card {
+      background: var(--white); border-radius: var(--radius-lg); padding: 28px 20px;
+      text-align: center; cursor: pointer; transition: var(--transition);
+      border: 1px solid rgba(0,0,0,0.05); box-shadow: var(--shadow-sm);
+      text-decoration: none; display: block;
+    }
+    .cat-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); border-color: var(--border); }
+    .cat-emoji { font-size: 2.8rem; margin-bottom: 12px; display: block; }
+    .cat-name { font-family: var(--font-heading); font-size: 1rem; color: var(--primary-dark); font-weight: 600; margin-bottom: 4px; }
+    .cat-count { font-size: 0.8rem; color: var(--text-light); }
+
+    /* WHY AYURVEDA */
+    .why-section { background: linear-gradient(135deg, var(--primary-dark), var(--dark)); position: relative; overflow: hidden; }
+    .why-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M0 0h80v80H0z'/%3E%3Cpath d='M40 0L0 40l40 40 40-40z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .why-card {
+      background: rgba(255,255,255,0.05); border-radius: var(--radius-lg);
+      padding: 32px; border: 1px solid rgba(201,168,76,0.2);
+      backdrop-filter: blur(10px); transition: var(--transition);
+    }
+    .why-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); }
+    .why-icon { font-size: 2.5rem; margin-bottom: 16px; }
+    .why-card h4 { color: var(--gold); margin-bottom: 12px; font-size: 1.1rem; }
+    .why-card p { color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.7; }
+
+    /* TESTIMONIALS */
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testimonial-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      padding: 28px; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.05);
+      transition: var(--transition);
+    }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .test-stars { color: var(--gold); font-size: 1rem; margin-bottom: 12px; }
+    .test-text { font-style: italic; color: var(--text-mid); font-size: 0.95rem; margin-bottom: 20px; line-height: 1.7; }
+    .test-author { display: flex; align-items: center; gap: 12px; }
+    .test-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-light)); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--white); font-weight: 700; }
+    .test-name { font-weight: 600; color: var(--text-dark); font-size: 0.9rem; }
+    .test-city { font-size: 0.8rem; color: var(--text-light); }
+
+    /* NEWSLETTER */
+    .newsletter { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); }
+    .newsletter-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .newsletter h2 { color: var(--dark); }
+    .newsletter p { color: rgba(0,0,0,0.7); }
+    .newsletter-form { display: flex; gap: 12px; }
+    .newsletter-form input {
+      flex: 1; padding: 14px 20px; border-radius: 50px; border: none;
+      font-size: 0.95rem; background: rgba(255,255,255,0.9);
+    }
+    .newsletter-form input:focus { box-shadow: 0 0 0 3px rgba(0,0,0,0.15); }
+    .newsletter-form .btn { background: var(--dark); color: var(--white); white-space: nowrap; }
+    .newsletter-form .btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-visual { display: none; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+      .newsletter-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .hero-stats { flex-wrap: wrap; justify-content: center; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Page Loader -->
+  <div class="page-loader" id="page-loader">
+    <div class="loader-leaf">🌿</div>
+    <div class="loader-text">AyurVeda Pro</div>
+    <div class="loader-bar"><div class="loader-bar-fill" id="loader-bar"></div></div>
+  </div>
+
+  <!-- Navbar -->
+  <div id="navbar-container"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-particles" id="particles"></div>
+    <div class="container hero-content">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-badge">🌱 100% Authentic Ayurvedic Products</div>
+          <h1 class="hero-title">
+            Ancient Wisdom,
+            <span class="line-gold">Modern Wellness</span>
+            <span class="line-saffron">— Delivered.</span>
+          </h1>
+          <p class="hero-desc">India's most trusted Ayurvedic marketplace. 200+ premium products from 8+ certified manufacturers. Backed by 5,000 years of healing wisdom and modern clinical research.</p>
+          <div class="hero-actions">
+            <a href="products.html" class="btn btn-gold btn-lg ripple-btn">🛒 Shop Now</a>
+            <a href="medicines.html" class="btn btn-outline-gold btn-lg">📚 Medicine Library</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><div class="num" id="stat-products">0</div><div class="lbl">Products</div></div>
+            <div class="hero-stat"><div class="num" id="stat-customers">0</div><div class="lbl">Happy Customers</div></div>
+            <div class="hero-stat"><div class="num" id="stat-manufacturers">0</div><div class="lbl">Certified Brands</div></div>
+            <div class="hero-stat"><div class="num" id="stat-herbs">0</div><div class="lbl">Herbs Covered</div></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-circle float-anim">
+            <div class="hero-center-emoji">🌿</div>
+            <div class="orbit-item orbit-1">🍃</div>
+            <div class="orbit-item orbit-2">💛</div>
+            <div class="orbit-item orbit-3">🌸</div>
+            <div class="orbit-item orbit-4">🔰</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-bar">
+    <div class="marquee-inner" id="marquee">
+      <span class="marquee-item">🌿 Free Shipping Above ₹499</span>
+      <span class="marquee-item">🔬 Lab Tested & Certified</span>
+      <span class="marquee-item">🏆 AYUSH Approved Products</span>
+      <span class="marquee-item">🌱 100% Natural Ingredients</span>
+      <span class="marquee-item">🔄 30-Day Return Policy</span>
+      <span class="marquee-item">💊 No Artificial Additives</span>
+      <span class="marquee-item">🎁 Loyalty Points on Every Order</span>
+      <span class="marquee-item">🌿 Free Shipping Above ₹499</span>
+      <span class="marquee-item">🔬 Lab Tested & Certified</span>
+      <span class="marquee-item">🏆 AYUSH Approved Products</span>
+      <span class="marquee-item">🌱 100% Natural Ingredients</span>
+      <span class="marquee-item">🔄 30-Day Return Policy</span>
+      <span class="marquee-item">💊 No Artificial Additives</span>
+      <span class="marquee-item">🎁 Loyalty Points on Every Order</span>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge animate-on-scroll">🌿 Browse by Category</div>
+        <h2 class="section-title animate-on-scroll">Shop by <span>Wellness Goal</span></h2>
+        <p class="section-desc animate-on-scroll">Find the perfect Ayurvedic solution tailored to your health needs</p>
+      </div>
+      <div class="categories-grid stagger-children" id="categories-grid"></div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section" style="background: var(--cream-dark);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge animate-on-scroll">⭐ Top Picks</div>
+        <h2 class="section-title animate-on-scroll">Bestselling <span>Products</span></h2>
+        <p class="section-desc animate-on-scroll">Loved by thousands — our most popular Ayurvedic products</p>
+      </div>
+      <div class="grid-4" id="featured-products"></div>
+      <div class="text-center mt-32 animate-on-scroll">
+        <a href="products.html" class="btn btn-primary btn-lg">View All 200+ Products →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Ayurveda -->
+  <section class="section why-section">
+    <div class="container" style="position:relative;z-index:1;">
+      <div class="section-header">
+        <div class="section-badge" style="background:rgba(201,168,76,0.2);color:var(--gold);">🕉️ The Ayurvedic Way</div>
+        <h2 class="section-title" style="color:var(--white);">Why Choose <span>Ayurveda?</span></h2>
+        <p class="section-desc" style="color:rgba(255,255,255,0.7);">A 5,000-year-old system of medicine that treats the root cause, not just symptoms</p>
+      </div>
+      <div class="why-grid" id="why-grid"></div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-item animate-on-scroll"><div class="stat-num" id="s1">200+</div><div class="stat-label">Ayurvedic Products</div></div>
+        <div class="stat-item animate-on-scroll animate-delay-2"><div class="stat-num" id="s2">50,000+</div><div class="stat-label">Happy Customers</div></div>
+        <div class="stat-item animate-on-scroll animate-delay-3"><div class="stat-num" id="s3">8+</div><div class="stat-label">Certified Manufacturers</div></div>
+        <div class="stat-item animate-on-scroll animate-delay-4"><div class="stat-num" id="s4">15+</div><div class="stat-label">Herbs Documented</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge animate-on-scroll">💬 Customer Stories</div>
+        <h2 class="section-title animate-on-scroll">What Our <span>Customers Say</span></h2>
+      </div>
+      <div class="testimonials-grid" id="testimonials"></div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section newsletter">
+    <div class="container">
+      <div class="newsletter-inner">
+        <div>
+          <h2>Get Ayurvedic Wisdom in Your Inbox 🌿</h2>
+          <p>Subscribe for exclusive deals, herb guides, seasonal health tips, and 10% off your first order!</p>
+        </div>
+        <div>
+          <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+            <input type="email" placeholder="Your email address" id="nl-email" required>
+            <button type="submit" class="btn">Subscribe →</button>
+          </form>
+          <p style="font-size:0.8rem;margin-top:10px;color:rgba(0,0,0,0.6);">🔒 We respect your privacy. No spam, ever.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer-container"></div>
+  <div id="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Inject nav & footer
+    document.getElementById('navbar-container').innerHTML = getRootNavHTML('home');
+    document.getElementById('footer-container').innerHTML = getFooterHTML(false);
+
+    // Animate hero stats
+    setTimeout(() => {
+      animateCounter(document.getElementById('stat-products'), 200, 1500);
+      animateCounter(document.getElementById('stat-customers'), 50000, 2000);
+      animateCounter(document.getElementById('stat-manufacturers'), 8, 1000);
+      animateCounter(document.getElementById('stat-herbs'), 15, 1200);
+    }, 1600);
+
+    // Categories
+    const CATEGORIES = [
+      { emoji: '💊', name: 'Supplements', count: 45, cat: 'Supplements' },
+      { emoji: '🌸', name: "Women's Health", count: 28, cat: 'Women' },
+      { emoji: '🧠', name: 'Brain & Memory', count: 20, cat: 'Brain Health' },
+      { emoji: '❤️', name: 'Heart Health', count: 18, cat: 'Heart Health' },
+      { emoji: '🫀', name: 'Liver & Detox', count: 22, cat: 'Liver Health' },
+      { emoji: '✨', name: 'Skin & Beauty', count: 35, cat: 'Skin & Beauty' },
+      { emoji: '🍃', name: 'Digestive Health', count: 30, cat: 'Digestive Health' },
+      { emoji: '🛡️', name: 'Immunity Boost', count: 25, cat: 'Immunity' }
+    ];
+    document.getElementById('categories-grid').innerHTML = CATEGORIES.map(c => `
+      <a href="products.html?cat=${c.cat}" class="cat-card">
+        <span class="cat-emoji">${c.emoji}</span>
+        <div class="cat-name">${c.name}</div>
+        <div class="cat-count">${c.count} Products</div>
+      </a>`).join('');
+
+    // Featured Products (top 8 by reviews)
+    const featured = [...AYURVEDA_DATA.products].sort((a,b) => b.reviews - a.reviews).slice(0, 8);
+    document.getElementById('featured-products').innerHTML = featured.map(p => renderProductCard(p, false)).join('');
+
+    // Why Ayurveda
+    const WHY = [
+      { icon: '🕉️', title: 'Holistic Healing', text: 'Ayurveda treats the whole person — body, mind, and spirit. It finds and eliminates the root cause of illness, not just suppresses symptoms.' },
+      { icon: '🌿', title: 'Zero Side Effects', text: 'Plant-based natural medicines used for 5,000 years have proven safety profiles. No harsh chemicals, no dependency, no organ damage.' },
+      { icon: '🔬', title: 'Scientifically Validated', text: 'Modern research has published 50,000+ studies confirming the efficacy of Ayurvedic herbs like Ashwagandha, Brahmi, Turmeric and Triphala.' },
+      { icon: '⚖️', title: 'Personalized Medicine', text: 'Based on your unique Dosha (Vata, Pitta, Kapha) constitution, Ayurveda provides truly personalized treatment — medicine made for you.' },
+      { icon: '🏥', title: 'Disease Prevention', text: "Ayurveda's Dinacharya (daily routine) and Ritucharya (seasonal routine) are proven preventive medicine — investing in health, not treating disease." },
+      { icon: '🌏', title: 'Sustainable & Ethical', text: 'Ayurvedic practices are inherently sustainable — using renewable herbs, minimal processing, and zero animal testing traditions.' },
+    ];
+    document.getElementById('why-grid').innerHTML = WHY.map(w => `
+      <div class="why-card animate-on-scroll">
+        <div class="why-icon">${w.icon}</div>
+        <h4>${w.title}</h4>
+        <p>${w.text}</p>
+      </div>`).join('');
+
+    // Testimonials
+    const TESTIMONIALS = [
+      { name: 'Priya Sharma', city: 'Delhi', avatar: 'P', stars: 5, text: '"I\'ve been using AyurVeda Pro for 6 months. Ashwagandha completely transformed my stress levels. My cortisol is down, my energy is up, and I sleep like a baby. This is not placebo — it\'s real Ayurveda!"' },
+      { name: 'Rajesh Kumar', city: 'Mumbai', avatar: 'R', stars: 5, text: '"Shilajit from this store is the real deal. After trying 3 other brands that were clearly adulterated, this one actually dissolved properly in milk and I felt the difference in 2 weeks. Genuine product, genuine results."' },
+      { name: 'Anita Patel', city: 'Ahmedabad', avatar: 'A', stars: 5, text: '"Shatavari changed my life during perimenopause. Hot flashes reduced by 80%, mood stabilized, and I sleep through the night. My gynaecologist was shocked at my hormone panel improvement!"' },
+      { name: 'Dr. Suresh Nair', city: 'Kochi', avatar: 'S', stars: 5, text: '"As an Ayurvedic physician, I recommend AyurVeda Pro to my patients. Their products are authentic, properly standardized, and from reputable manufacturers. The medicine library is outstanding."' },
+      { name: 'Meera Joshi', city: 'Pune', avatar: 'M', stars: 5, text: '"Kumkumadi oil is divine! My skin has never looked this good at 45. The dark spots have faded, fine lines are reduced, and my skin has a natural glow. Worth every rupee — this is luxury skincare done right."' },
+      { name: 'Amit Singh', city: 'Jaipur', avatar: 'A', stars: 5, text: '"Triphala churna has been a game changer for my decade-long constipation issue. No dependency, no cramping — just gentle, natural relief every morning. I wish I had discovered this sooner!"' }
+    ];
+    document.getElementById('testimonials').innerHTML = TESTIMONIALS.map(t => `
+      <div class="testimonial-card animate-on-scroll">
+        <div class="test-stars">${'⭐'.repeat(t.stars)}</div>
+        <div class="test-text">${t.text}</div>
+        <div class="test-author">
+          <div class="test-avatar">${t.avatar}</div>
+          <div>
+            <div class="test-name">${t.name}</div>
+            <div class="test-city">📍 ${t.city}</div>
+          </div>
+        </div>
+      </div>`).join('');
+
+    function subscribeNewsletter(e) {
+      e.preventDefault();
+      showToast('🎉 Subscribed! Check your inbox for your 10% off coupon!', 'success');
+      document.getElementById('nl-email').value = '';
+    }
+  </script>
+</body>
+</html>

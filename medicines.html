@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayurvedic Medicine Library — 5000 Years of Healing Wisdom | AyurVeda Pro</title>
+  <meta name="description" content="Comprehensive Ayurvedic medicine encyclopedia. Explore 15+ herbs including Ashwagandha, Triphala, Brahmi, Turmeric with benefits, dosage, and classical references.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .medicine-layout { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: start; }
+    .med-search-bar { display: flex; gap: 12px; margin-bottom: 32px; flex-wrap: wrap; }
+    .med-search-bar .search-wrap { flex: 1; min-width: 200px; }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-pill {
+      padding: 8px 18px; border-radius: 50px; font-size: 0.85rem; font-weight: 500;
+      border: 1.5px solid var(--border); background: var(--white); cursor: pointer; transition: var(--transition);
+    }
+    .cat-pill:hover, .cat-pill.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+    .medicine-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .medicine-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      overflow: hidden; box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(0,0,0,0.05); transition: var(--transition); cursor: pointer;
+    }
+    .medicine-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .med-card-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      padding: 24px; color: var(--white); position: relative; overflow: hidden;
+    }
+    .med-card-header::after {
+      content: attr(data-emoji); position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+      font-size: 4rem; opacity: 0.25;
+    }
+    .med-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(201,168,76,0.3); color: var(--gold-light); padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; margin-bottom: 10px; }
+    .med-card-header h3 { font-size: 1.3rem; margin-bottom: 4px; }
+    .med-sci-name { font-style: italic; opacity: 0.75; font-size: 0.9rem; }
+    .med-card-body { padding: 20px; }
+    .med-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .med-desc-preview { font-size: 0.88rem; color: var(--text-mid); margin-bottom: 16px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .med-benefits-preview { margin-bottom: 16px; }
+    .med-benefits-preview li { font-size: 0.82rem; color: var(--text-mid); padding: 2px 0; display: flex; align-items: flex-start; gap: 6px; }
+    .med-benefits-preview li::before { content: '✓'; color: var(--primary); font-weight: 700; flex-shrink: 0; }
+    .med-footer { display: flex; justify-content: space-between; align-items: center; }
+    .research-score { display: flex; align-items: center; gap: 6px; }
+    .score-bar { width: 60px; height: 6px; background: #e0e0e0; border-radius: 3px; overflow: hidden; }
+    .score-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--primary)); border-radius: 3px; }
+
+    /* Detail Modal */
+    .med-detail-modal .modal { max-width: 720px; }
+    .med-detail-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      padding: 32px; color: var(--white); border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .med-detail-header h2 { color: var(--white); margin-bottom: 4px; }
+    .med-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    .detail-info-item { background: rgba(255,255,255,0.1); border-radius: var(--radius-sm); padding: 12px; }
+    .detail-info-label { font-size: 0.75rem; opacity: 0.7; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+    .detail-info-value { font-weight: 600; font-size: 0.95rem; }
+    .benefits-list li { padding: 8px 0; display: flex; gap: 10px; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 0.9rem; }
+    .benefits-list li::before { content: '✅'; flex-shrink: 0; }
+    .contra-list li { padding: 6px 0; display: flex; gap: 8px; font-size: 0.85rem; color: #c0392b; }
+    .contra-list li::before { content: '⚠️'; flex-shrink: 0; }
+    .dosage-box { background: linear-gradient(135deg, rgba(26,74,46,0.06), rgba(201,168,76,0.06)); border-radius: var(--radius-md); padding: 16px; border-left: 4px solid var(--primary); }
+    .classical-ref { background: var(--cream-dark); border-radius: var(--radius-md); padding: 16px; font-style: italic; font-size: 0.9rem; }
+
+    @media (max-width: 1024px) { .medicine-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .medicine-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="page-loader" id="page-loader">
+    <div class="loader-leaf">🌿</div>
+    <div class="loader-text">AyurVeda Pro</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <div id="navbar-container"></div>
+
+  <div class="page-hero">
+    <div class="container page-hero-content">
+      <div class="breadcrumb" style="justify-content:center;margin-bottom:16px;">
+        <a href="index.html">Home</a><span class="sep">/</span><span>Medicine Library</span>
+      </div>
+      <h1>📚 Ayurvedic <span>Medicine Library</span></h1>
+      <p>Your complete encyclopedia of ancient Ayurvedic herbs — with scientific backing, dosage guidance, and classical references</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <!-- Search & Filter -->
+      <div class="med-search-bar animate-on-scroll">
+        <div class="search-wrap" style="flex:1">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Search herbs, conditions, benefits..." id="med-search" oninput="filterMedicines()">
+        </div>
+      </div>
+      <div class="cat-pills mb-32 animate-on-scroll" id="med-cats">
+        <button class="cat-pill active" onclick="filterByMedCat('', this)">All Herbs</button>
+      </div>
+
+      <!-- Grid -->
+      <div class="medicine-grid" id="medicines-grid"></div>
+    </div>
+  </section>
+
+  <!-- Medicine Detail Modal -->
+  <div class="modal-overlay med-detail-modal" id="med-modal">
+    <div class="modal" style="max-width:750px;">
+      <div id="med-modal-content"></div>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div id="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('navbar-container').innerHTML = getRootNavHTML('medicines');
+    document.getElementById('footer-container').innerHTML = getFooterHTML(false);
+
+    let activeMedCat = '';
+    const cats = [...new Set(AYURVEDA_DATA.medicines.map(m => m.category))];
+    cats.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'cat-pill';
+      btn.textContent = c;
+      btn.onclick = () => filterByMedCat(c, btn);
+      document.getElementById('med-cats').appendChild(btn);
+    });
+
+    function filterByMedCat(cat, btn) {
+      activeMedCat = cat;
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderMedicines();
+    }
+
+    function filterMedicines() { renderMedicines(); }
+
+    function renderMedicines() {
+      const search = document.getElementById('med-search').value.toLowerCase();
+      const meds = AYURVEDA_DATA.medicines.filter(m => {
+        if (activeMedCat && m.category !== activeMedCat) return false;
+        if (search && !m.name.toLowerCase().includes(search) && !m.description.toLowerCase().includes(search) && !m.benefits.join(' ').toLowerCase().includes(search)) return false;
+        return true;
+      });
+
+      document.getElementById('medicines-grid').innerHTML = meds.map(m => `
+        <div class="medicine-card animate-on-scroll" onclick="openMedDetail(${m.id})">
+          <div class="med-card-header" data-emoji="${m.emoji}">
+            <div class="med-badge">🌿 ${m.category}</div>
+            <h3>${m.name}</h3>
+            <div class="med-sci-name">${m.scientificName}</div>
+          </div>
+          <div class="med-card-body">
+            <div class="med-tags">
+              <span class="tag tag-green">${m.dosha}</span>
+              <span class="tag tag-gold">${m.potency} Potency</span>
+              <span class="tag tag-saffron">Taste: ${m.taste.split(',')[0]}</span>
+            </div>
+            <p class="med-desc-preview">${m.description}</p>
+            <ul class="med-benefits-preview">
+              ${m.benefits.slice(0, 3).map(b => `<li>${b}</li>`).join('')}
+              ${m.benefits.length > 3 ? `<li style="color:var(--primary);font-weight:600;">+${m.benefits.length-3} more benefits...</li>` : ''}
+            </ul>
+            <div class="med-footer">
+              <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();openMedDetail(${m.id})">Full Profile →</button>
+              <div class="research-score">
+                <span style="font-size:0.75rem;color:var(--text-light);">Research Score</span>
+                <div class="score-bar"><div class="score-fill" style="width:${m.researchScore*10}%"></div></div>
+                <strong style="font-size:0.85rem;color:var(--primary);">${m.researchScore}</strong>
+              </div>
+            </div>
+          </div>
+        </div>`).join('');
+      initScrollAnimations();
+    }
+
+    function openMedDetail(id) {
+      const m = AYURVEDA_DATA.medicines.find(x => x.id === id);
+      if (!m) return;
+      const relatedProduct = AYURVEDA_DATA.products.find(p => p.name.toLowerCase().includes(m.name.toLowerCase().split(' ')[0]));
+      document.getElementById('med-modal-content').innerHTML = `
+        <div class="med-detail-header">
+          <div class="med-badge">🌿 ${m.category}</div>
+          <h2>${m.emoji} ${m.name}</h2>
+          <p style="opacity:0.75;font-style:italic;">${m.scientificName} &nbsp;|&nbsp; Sanskrit: ${m.sanskrit} &nbsp;|&nbsp; Hindi: ${m.hindi}</p>
+          <div class="med-detail-grid">
+            <div class="detail-info-item"><div class="detail-info-label">Dosha Effect</div><div class="detail-info-value">${m.dosha}</div></div>
+            <div class="detail-info-item"><div class="detail-info-label">Potency (Virya)</div><div class="detail-info-value">${m.potency}</div></div>
+            <div class="detail-info-item"><div class="detail-info-label">Taste (Rasa)</div><div class="detail-info-value">${m.taste}</div></div>
+            <div class="detail-info-item"><div class="detail-info-label">Origin</div><div class="detail-info-value">${m.origin}</div></div>
+          </div>
+        </div>
+        <div style="padding:28px 32px 32px;">
+          <h4 style="color:var(--primary-dark);margin-bottom:12px;">About This Herb</h4>
+          <p style="margin-bottom:24px;font-size:0.95rem;line-height:1.75;">${m.description}</p>
+
+          <h4 style="color:var(--primary-dark);margin-bottom:12px;">✅ Health Benefits (${m.benefits.length})</h4>
+          <ul class="benefits-list mb-24" style="list-style:none;">
+            ${m.benefits.map(b => `<li>${b}</li>`).join('')}
+          </ul>
+
+          <h4 style="color:var(--primary-dark);margin-bottom:12px;">💊 Dosage & Usage</h4>
+          <div class="dosage-box mb-24">
+            <p><strong>Recommended Dose:</strong> ${m.dosage}</p>
+            <p><strong>Best Time:</strong> ${m.bestTime}</p>
+            <p><strong>Duration:</strong> ${m.duration}</p>
+          </div>
+
+          <h4 style="color:#c0392b;margin-bottom:12px;">⚠️ Contraindications</h4>
+          <ul class="contra-list mb-24" style="list-style:none;">
+            ${m.contraindications.map(c => `<li>${c}</li>`).join('')}
+          </ul>
+
+          <h4 style="color:var(--primary-dark);margin-bottom:12px;">📜 Classical Reference</h4>
+          <div class="classical-ref mb-24">"${m.classicalRef}"</div>
+
+          ${relatedProduct ? `
+          <div style="background:linear-gradient(135deg,rgba(26,74,46,0.06),rgba(201,168,76,0.06));border-radius:var(--radius-md);padding:20px;display:flex;align-items:center;gap:16px;">
+            <div style="font-size:3rem;">${relatedProduct.emoji}</div>
+            <div>
+              <p style="font-weight:600;color:var(--primary-dark);margin-bottom:4px;">🛒 Shop Related Product</p>
+              <p style="font-size:0.9rem;margin-bottom:10px;">${relatedProduct.name} — ₹${relatedProduct.price}</p>
+              <button class="btn btn-primary btn-sm" onclick="addToCart(${relatedProduct.id});closeModal()">Add to Cart</button>
+            </div>
+          </div>` : ''}
+
+          <button class="modal-close" onclick="closeModal()" style="width:100%;margin-top:20px;border-radius:var(--radius-sm);padding:12px;background:var(--cream-dark);font-weight:600;color:var(--text-dark);">Close</button>
+        </div>`;
+      document.getElementById('med-modal').classList.add('active');
+    }
+
+    function closeModal() { document.getElementById('med-modal').classList.remove('active'); }
+    document.getElementById('med-modal').addEventListener('click', e => { if(e.target === e.currentTarget) closeModal(); });
+
+    renderMedicines();
+  </script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayurvedic Manufacturers Directory | AyurVeda Pro</title>
+  <meta name="description" content="Explore India's top certified Ayurvedic manufacturers including Himalaya, Dabur, Baidyanath, Kama Ayurveda, Patanjali, and more. View certifications, specialties, and quality standards.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .mfr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .mfr-card {
+      background: var(--white); border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.05); transition: var(--transition);
+    }
+    .mfr-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .mfr-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--dark-3));
+      padding: 32px; display: flex; align-items: flex-start; gap: 20px; position: relative;
+    }
+    .mfr-logo-box {
+      width: 72px; height: 72px; border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      display: flex; align-items: center; justify-content: center; font-size: 2.5rem;
+      flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .mfr-header-info { flex: 1; }
+    .mfr-header-info h3 { color: var(--white); margin-bottom: 4px; font-size: 1.2rem; }
+    .mfr-header-info .tagline { color: var(--gold-light); font-size: 0.85rem; font-style: italic; margin-bottom: 10px; }
+    .mfr-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .mfr-meta-item { color: rgba(255,255,255,0.7); font-size: 0.8rem; display: flex; align-items: center; gap: 4px; }
+    .mfr-founded { position: absolute; top: 16px; right: 16px; background: rgba(201,168,76,0.2); color: var(--gold-light); padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; }
+    .mfr-body { padding: 24px; }
+    .mfr-desc { font-size: 0.9rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 20px; }
+    .cert-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .cert-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(26,74,46,0.08); border: 1px solid rgba(26,74,46,0.2); color: var(--primary); padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; }
+    .mfr-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+    .mfr-stat { text-align: center; background: var(--cream); border-radius: var(--radius-sm); padding: 12px; }
+    .mfr-stat .num { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; color: var(--primary); }
+    .mfr-stat .lbl { font-size: 0.72rem; color: var(--text-light); margin-top: 2px; }
+    .specialties-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .spec-tag { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); color: var(--gold-dark); padding: 4px 12px; border-radius: 50px; font-size: 0.78rem; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; }
+    .contact-item { font-size: 0.82rem; color: var(--text-mid); display: flex; align-items: center; gap: 6px; }
+    .quality-box { background: linear-gradient(135deg, rgba(26,74,46,0.05), rgba(201,168,76,0.05)); border-radius: var(--radius-md); padding: 16px; border-left: 4px solid var(--gold); margin-bottom: 20px; }
+    .quality-box h6 { color: var(--gold-dark); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .quality-box p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.6; }
+    .mfr-footer { display: flex; gap: 12px; }
+
+    /* Hero banner for manufacturers */
+    .mfr-hero-strip {
+      background: linear-gradient(135deg, var(--cream), var(--cream-dark));
+      padding: 48px 0;
+    }
+    .trust-badges { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; margin-top: 32px; }
+    .trust-badge { display: flex; align-items: center; gap: 12px; background: var(--white); border-radius: var(--radius-lg); padding: 16px 24px; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.05); }
+    .trust-badge .icon { font-size: 2rem; }
+    .trust-badge .label { font-weight: 600; font-size: 0.9rem; color: var(--primary-dark); }
+    .trust-badge .sub { font-size: 0.78rem; color: var(--text-light); }
+
+    @media (max-width: 1024px) { .mfr-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="page-loader" id="page-loader">
+    <div class="loader-leaf">🌿</div>
+    <div class="loader-text">AyurVeda Pro</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <div id="navbar-container"></div>
+
+  <div class="page-hero">
+    <div class="container page-hero-content">
+      <div class="breadcrumb" style="justify-content:center;margin-bottom:16px;">
+        <a href="index.html">Home</a><span class="sep">/</span><span>Manufacturers</span>
+      </div>
+      <h1>🏭 Manufacturer <span>Directory</span></h1>
+      <p>India's most trusted, certified Ayurvedic manufacturers — from century-old institutions to modern innovators</p>
+    </div>
+  </div>
+
+  <!-- Trust strip -->
+  <div class="mfr-hero-strip">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:24px;">
+        <div class="section-badge animate-on-scroll">✅ Quality Assurance</div>
+        <h2 class="section-title animate-on-scroll">Our Quality <span>Standards</span></h2>
+        <p class="section-desc animate-on-scroll">Every manufacturer on AyurVeda Pro meets stringent quality and certification requirements</p>
+      </div>
+      <div class="trust-badges">
+        <div class="trust-badge animate-on-scroll">
+          <div class="icon">🏛️</div>
+          <div><div class="label">AYUSH Ministry</div><div class="sub">Government Certified</div></div>
+        </div>
+        <div class="trust-badge animate-on-scroll animate-delay-1">
+          <div class="icon">🔬</div>
+          <div><div class="label">GMP Compliant</div><div class="sub">Good Manufacturing Practice</div></div>
+        </div>
+        <div class="trust-badge animate-on-scroll animate-delay-2">
+          <div class="icon">📋</div>
+          <div><div class="label">ISO Certified</div><div class="sub">International Standards</div></div>
+        </div>
+        <div class="trust-badge animate-on-scroll animate-delay-3">
+          <div class="icon">🌿</div>
+          <div><div class="label">Organic Verified</div><div class="sub">USDA / India Organic</div></div>
+        </div>
+        <div class="trust-badge animate-on-scroll animate-delay-4">
+          <div class="icon">🧪</div>
+          <div><div class="label">Lab Tested</div><div class="sub">Third-Party Verified</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manufacturers Grid -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge animate-on-scroll">🏭 Verified Partners</div>
+        <h2 class="section-title animate-on-scroll">Our <span>Manufacturer Partners</span></h2>
+        <p class="section-desc animate-on-scroll">8 carefully selected manufacturers covering 1,000+ years of combined Ayurvedic experience</p>
+      </div>
+      <!-- Search -->
+      <div class="search-wrap mb-32 animate-on-scroll" style="max-width:500px;margin-left:auto;margin-right:auto;">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search manufacturers, specialties..." id="mfr-search" oninput="filterManufacturers()">
+      </div>
+      <div class="mfr-grid" id="mfr-grid"></div>
+    </div>
+  </section>
+
+  <div id="footer-container"></div>
+  <div id="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('navbar-container').innerHTML = getRootNavHTML('manufacturers');
+    document.getElementById('footer-container').innerHTML = getFooterHTML(false);
+
+    function filterManufacturers() {
+      const search = document.getElementById('mfr-search').value.toLowerCase();
+      const filtered = AYURVEDA_DATA.manufacturers.filter(m =>
+        !search ||
+        m.name.toLowerCase().includes(search) ||
+        m.specialties.join(' ').toLowerCase().includes(search) ||
+        m.location.toLowerCase().includes(search)
+      );
+      renderManufacturers(filtered);
+    }
+
+    function renderManufacturers(mfrs) {
+      document.getElementById('mfr-grid').innerHTML = mfrs.map(m => `
+        <div class="mfr-card animate-on-scroll">
+          <div class="mfr-header">
+            <div class="mfr-logo-box">${m.emoji}</div>
+            <div class="mfr-header-info">
+              <h3>${m.name}</h3>
+              <div class="tagline">"${m.tagline}"</div>
+              <div class="mfr-meta">
+                <span class="mfr-meta-item">📍 ${m.location}</span>
+                <span class="mfr-meta-item">🌍 ${m.exportCountries} Countries</span>
+              </div>
+            </div>
+            <div class="mfr-founded">Est. ${m.founded}</div>
+          </div>
+          <div class="mfr-body">
+            <p class="mfr-desc">${m.description}</p>
+
+            <h5 style="color:var(--primary-dark);margin-bottom:10px;">🏆 Certifications</h5>
+            <div class="cert-badges">
+              ${m.certifications.map(c => `<span class="cert-badge">✅ ${c}</span>`).join('')}
+            </div>
+
+            <div class="mfr-stats">
+              <div class="mfr-stat">
+                <div class="num">${m.productCount}+</div>
+                <div class="lbl">Products</div>
+              </div>
+              <div class="mfr-stat">
+                <div class="num">${m.annualRevenue}</div>
+                <div class="lbl">Annual Revenue</div>
+              </div>
+              <div class="mfr-stat">
+                <div class="num">${m.exportCountries}</div>
+                <div class="lbl">Export Countries</div>
+              </div>
+            </div>
+
+            <h5 style="color:var(--primary-dark);margin-bottom:10px;">🌿 Specialties</h5>
+            <div class="specialties-list">
+              ${m.specialties.map(s => `<span class="spec-tag">${s}</span>`).join('')}
+            </div>
+
+            <div class="quality-box">
+              <h6>⚙️ Quality Standards</h6>
+              <p>${m.quality}</p>
+            </div>
+
+            <div class="contact-grid">
+              <div class="contact-item">📞 ${m.contact.phone}</div>
+              <div class="contact-item">✉️ ${m.contact.email}</div>
+              <div class="contact-item">🌐 ${m.contact.website}</div>
+              <div class="contact-item">📅 Since ${m.founded}</div>
+            </div>
+
+            <div class="mfr-footer">
+              <a href="products.html?mfr=${m.id}" class="btn btn-primary btn-sm">View Products →</a>
+              <a href="mailto:${m.contact.email}" class="btn btn-outline btn-sm">Contact</a>
+            </div>
+          </div>
+        </div>`).join('');
+      initScrollAnimations();
+    }
+
+    filterManufacturers();
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us & Ayurvedic Philosophy — AyurVeda Pro</title>
+  <meta name="description" content="Learn about AyurVeda Pro, our history, mission, principles of Tridosha, and our commitment to bringing authentic Ayurvedic wellness to the world.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .about-section { padding: 80px 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .dosha-card {
+      background: var(--white); border-radius: var(--radius-lg); padding: 32px;
+      box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.05); text-align: center;
+      transition: var(--transition);
+    }
+    .dosha-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); }
+    .dosha-icon { font-size: 3.5rem; margin-bottom: 16px; }
+    .dosha-title { font-family: var(--font-heading); font-size: 1.5rem; color: var(--primary-dark); margin-bottom: 8px; }
+    .dosha-element { font-size: 0.85rem; color: var(--gold-dark); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+    .dosha-desc { font-size: 0.92rem; color: var(--text-mid); line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <div class="page-loader" id="page-loader">
+    <div class="loader-leaf">🌿</div>
+    <div class="loader-text">AyurVeda Pro</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <div id="navbar-container"></div>
+
+  <div class="page-hero">
+    <div class="container page-hero-content">
+      <div class="breadcrumb" style="justify-content:center;margin-bottom:16px;">
+        <a href="index.html">Home</a><span class="sep">/</span><span>About Us</span>
+      </div>
+      <h1>Our Mission & <span>Ayurvedic Wisdom</span></h1>
+      <p>Bridging 5,000 years of traditional Indian medicine with modern quality control and scientific validation.</p>
+    </div>
+  </div>
+
+  <section class="about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="animate-on-scroll">
+          <div class="section-badge">🌿 Who We Are</div>
+          <h2 class="section-title">Pure, Authentic & <span>Scientifically Validated</span></h2>
+          <p style="margin-bottom:16px;">AyurVeda Pro was founded with a single mission: to empower people worldwide to take charge of their health using genuine Ayurvedic remedies.</p>
+          <p>We work directly with certified Indian manufacturers who follow strict AYUSH Ministry standards, classical text formulations, and rigorous lab testing for heavy metals and pesticides.</p>
+        </div>
+        <div class="animate-on-scroll animate-delay-2" style="background:linear-gradient(135deg, var(--primary-dark), var(--dark)); padding:48px; border-radius:var(--radius-xl); color:var(--white);">
+          <h3 style="color:var(--gold); margin-bottom:16px;">Our Core Promises</h3>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:16px;">
+            <li style="display:flex; gap:12px; align-items:center;">✅ <strong>100% Genuine Products</strong> sourced from certified brands.</li>
+            <li style="display:flex; gap:12px; align-items:center;">🔬 <strong>Lab Tested Batch Quality</strong> for safety and purity.</li>
+            <li style="display:flex; gap:12px; align-items:center;">🌱 <strong>Sustainably Sourced</strong> herbs from partner farms.</li>
+            <li style="display:flex; gap:12px; align-items:center;">🤝 <strong>Ethical Practices</strong> with zero synthetic adulteration.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dosha Section -->
+  <section class="section" style="background:var(--cream-dark);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge animate-on-scroll">⚖️ Principles of Ayurveda</div>
+        <h2 class="section-title animate-on-scroll">Understanding <span>The Three Doshas</span></h2>
+        <p class="section-desc animate-on-scroll">In Ayurveda, wellness is achieved when the three vital energies (Tridoshas) are in balance.</p>
+      </div>
+      <div class="grid-3">
+        <div class="dosha-card animate-on-scroll">
+          <div class="dosha-icon">💨</div>
+          <div class="dosha-title">Vata</div>
+          <div class="dosha-element">Air & Ether (Space)</div>
+          <div class="dosha-desc">Controls movement, breathing, nerve impulses, and circulation. Balanced Vata promotes creativity and vitality; imbalance causes anxiety and dry skin.</div>
+        </div>
+        <div class="dosha-card animate-on-scroll animate-delay-2">
+          <div class="dosha-icon">🔥</div>
+          <div class="dosha-title">Pitta</div>
+          <div class="dosha-element">Fire & Water</div>
+          <div class="dosha-desc">Governs digestion, metabolism, and body temperature. Balanced Pitta promotes intelligence and digestion; imbalance causes inflammation and anger.</div>
+        </div>
+        <div class="dosha-card animate-on-scroll animate-delay-3">
+          <div class="dosha-icon">🌊</div>
+          <div class="dosha-title">Kapha</div>
+          <div class="dosha-element">Earth & Water</div>
+          <div class="dosha-desc">Controls structure, immunity, fluid balance, and joint lubrication. Balanced Kapha brings strength and calm; imbalance leads to weight gain and lethargy.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-container"></div>
+  <div id="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('navbar-container').innerHTML = getRootNavHTML('about');
+    document.getElementById('footer-container').innerHTML = getFooterHTML(false);
+  </script>
+</body>
+</html>

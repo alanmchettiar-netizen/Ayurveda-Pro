@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart & Checkout — AyurVeda Pro</title>
+  <meta name="description" content="Review your cart and checkout securely. Fast delivery, 30-day returns, and 100% genuine Ayurvedic products guaranteed.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .cart-layout { display: grid; grid-template-columns: 1fr 380px; gap: 32px; align-items: start; }
+    .cart-panel { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.05); overflow: hidden; }
+    .cart-panel-header { padding: 20px 24px; border-bottom: 1px solid rgba(0,0,0,0.07); display: flex; align-items: center; justify-content: space-between; }
+    .cart-panel-header h4 { color: var(--primary-dark); }
+    .cart-items { padding: 8px 0; }
+    .cart-item { display: flex; align-items: center; gap: 16px; padding: 18px 24px; border-bottom: 1px solid rgba(0,0,0,0.05); transition: background 0.2s; }
+    .cart-item:hover { background: rgba(0,0,0,0.01); }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-item-emoji { font-size: 3rem; flex-shrink: 0; width: 70px; height: 70px; background: var(--cream); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+    .cart-item-cat { font-size: 0.78rem; color: var(--text-light); margin-bottom: 4px; }
+    .cart-item-desc { font-size: 0.82rem; color: var(--text-mid); }
+    .qty-control { display: flex; align-items: center; gap: 8px; }
+    .qty-btn { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--white); font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+    .qty-btn:hover { background: var(--cream); border-color: var(--primary); color: var(--primary); }
+    .qty-num { font-weight: 700; min-width: 24px; text-align: center; font-size: 0.95rem; }
+    .cart-item-price { text-align: right; flex-shrink: 0; }
+    .item-total { font-size: 1.1rem; font-weight: 700; color: var(--primary); }
+    .item-per { font-size: 0.78rem; color: var(--text-light); }
+    .remove-item { width: 28px; height: 28px; border-radius: 50%; border: none; background: rgba(231,76,60,0.1); color: #e74c3c; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; transition: var(--transition); flex-shrink: 0; }
+    .remove-item:hover { background: rgba(231,76,60,0.2); }
+
+    /* Order Summary */
+    .order-summary { background: var(--white); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.05); position: sticky; top: 90px; }
+    .order-summary h4 { color: var(--primary-dark); margin-bottom: 20px; }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 0.9rem; }
+    .summary-row:last-of-type { border-bottom: none; }
+    .summary-row.total { padding-top: 16px; font-weight: 700; font-size: 1.05rem; color: var(--primary-dark); }
+    .summary-row .savings { color: #27ae60; font-weight: 600; }
+    .coupon-row { display: flex; gap: 8px; margin: 16px 0; }
+    .coupon-row input { flex: 1; padding: 10px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); font-size: 0.9rem; }
+    .coupon-row input:focus { border-color: var(--primary); }
+    .trust-list { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
+    .trust-item { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--text-mid); }
+    .trust-item .icon { font-size: 1rem; }
+    .payment-icons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .payment-icon { width: 42px; height: 26px; background: var(--cream); border-radius: 4px; border: 1px solid rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; color: var(--text-mid); }
+
+    /* Checkout form */
+    .checkout-form { display: none; }
+    .checkout-form.active { display: block; animation: fadeIn 0.3s ease; }
+    .step-header { display: flex; gap: 0; margin-bottom: 28px; }
+    .step { flex: 1; text-align: center; padding: 12px; position: relative; }
+    .step::after { content: ''; position: absolute; top: 20px; right: 0; width: 50%; height: 2px; background: #e0e0e0; z-index: 0; }
+    .step:last-child::after { display: none; }
+    .step.done .step-num { background: #27ae60; color: var(--white); }
+    .step.active .step-num { background: var(--primary); color: var(--white); }
+    .step-num { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #e0e0e0; display: flex; align-items: center; justify-content: center; margin: 0 auto 6px; font-weight: 700; font-size: 0.85rem; background: var(--white); position: relative; z-index: 1; }
+    .step-label { font-size: 0.75rem; font-weight: 600; color: var(--text-light); }
+    .step.active .step-label { color: var(--primary); }
+    .addr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* Empty Cart */
+    .empty-cart { text-align: center; padding: 80px 40px; }
+    .empty-cart .icon { font-size: 5rem; margin-bottom: 20px; }
+
+    /* Success overlay */
+    .order-success {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(13,31,18,0.92); display: none;
+      align-items: center; justify-content: center; backdrop-filter: blur(6px);
+    }
+    .order-success.show { display: flex; }
+    .success-card {
+      background: var(--white); border-radius: var(--radius-xl);
+      padding: 48px; text-align: center; max-width: 420px; width: 90%;
+      animation: bounceIn 0.6s ease;
+    }
+    .success-icon { font-size: 5rem; margin-bottom: 16px; animation: float 3s ease-in-out infinite; }
+
+    @media (max-width: 1024px) { .cart-layout { grid-template-columns: 1fr; } .order-summary { position: static; } }
+    @media (max-width: 640px) { .addr-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="page-loader" id="page-loader">
+    <div class="loader-leaf">🌿</div>
+    <div class="loader-text">AyurVeda Pro</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <div id="navbar-container"></div>
+
+  <div class="page-hero" style="padding:100px 0 50px;">
+    <div class="container page-hero-content">
+      <div class="breadcrumb" style="justify-content:center;margin-bottom:12px;">
+        <a href="index.html">Home</a><span class="sep">/</span><span>Shopping Cart</span>
+      </div>
+      <h1>🛒 Shopping <span>Cart</span></h1>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:40px;">
+    <div class="container">
+      <!-- Cart view -->
+      <div id="cart-view">
+        <div class="cart-layout">
+          <!-- Left: Items -->
+          <div>
+            <div class="cart-panel animate-on-scroll">
+              <div class="cart-panel-header">
+                <h4>Cart Items <span id="item-count-badge" style="background:var(--primary);color:white;border-radius:50px;padding:2px 12px;font-size:0.8rem;margin-left:8px;font-family:var(--font-body);">0</span></h4>
+                <button class="btn btn-outline btn-sm" onclick="clearCartConfirm()">Clear Cart</button>
+              </div>
+              <div class="cart-items" id="cart-items-list">
+                <div class="empty-cart">
+                  <div class="icon">🛒</div>
+                  <h3>Your cart is empty</h3>
+                  <p style="margin-bottom:24px;">Add some Ayurvedic products to get started!</p>
+                  <a href="products.html" class="btn btn-primary btn-lg">Browse Products →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Suggested products -->
+            <div id="suggested-section" class="hidden" style="margin-top:28px;">
+              <h4 style="color:var(--primary-dark);margin-bottom:20px;">🌿 You Might Also Like</h4>
+              <div class="grid-4" id="suggested-products"></div>
+            </div>
+          </div>
+
+          <!-- Right: Summary -->
+          <div>
+            <div class="order-summary animate-on-scroll animate-delay-2">
+              <h4>📋 Order Summary</h4>
+              <div id="summary-rows">
+                <div style="text-align:center;padding:20px;color:var(--text-light);">Add items to see summary</div>
+              </div>
+
+              <div class="coupon-row">
+                <input type="text" id="coupon-input" placeholder="Enter coupon code" style="text-transform:uppercase;">
+                <button class="btn btn-outline btn-sm" onclick="applyCoupon()">Apply</button>
+              </div>
+              <p style="font-size:0.75rem;color:var(--text-light);">Try: AYUR10, WELCOME15, HEALTH20</p>
+
+              <button class="btn btn-primary ripple-btn" style="width:100%;padding:15px;margin-top:16px;font-size:1rem;" id="checkout-btn" onclick="startCheckout()" disabled>
+                Proceed to Checkout →
+              </button>
+
+              <div class="trust-list">
+                <div class="trust-item"><span class="icon">🔒</span><span>256-bit SSL secure checkout</span></div>
+                <div class="trust-item"><span class="icon">🚚</span><span>Free shipping on orders above ₹499</span></div>
+                <div class="trust-item"><span class="icon">🔄</span><span>30-day easy returns</span></div>
+                <div class="trust-item"><span class="icon">✅</span><span>100% genuine Ayurvedic products</span></div>
+              </div>
+
+              <div style="border-top:1px solid rgba(0,0,0,0.07);padding-top:16px;">
+                <p style="font-size:0.78rem;color:var(--text-light);margin-bottom:8px;">Accepted Payments</p>
+                <div class="payment-icons">
+                  <div class="payment-icon">VISA</div>
+                  <div class="payment-icon">MC</div>
+                  <div class="payment-icon">UPI</div>
+                  <div class="payment-icon">GPay</div>
+                  <div class="payment-icon">PhPe</div>
+                  <div class="payment-icon">COD</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checkout Form -->
+      <div id="checkout-view" class="checkout-form">
+        <div class="cart-layout">
+          <div>
+            <div class="step-header">
+              <div class="step done" id="step-1"><div class="step-num">✓</div><div class="step-label">Cart</div></div>
+              <div class="step active" id="step-2"><div class="step-num">2</div><div class="step-label">Address</div></div>
+              <div class="step" id="step-3"><div class="step-num">3</div><div class="step-label">Payment</div></div>
+              <div class="step" id="step-4"><div class="step-num">4</div><div class="step-label">Confirm</div></div>
+            </div>
+
+            <!-- Step 2: Address -->
+            <div class="cart-panel" id="addr-form">
+              <div class="cart-panel-header"><h4>📍 Delivery Address</h4></div>
+              <div style="padding:24px;">
+                <div class="addr-grid">
+                  <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="ch-name" placeholder="Recipient name" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="ch-phone" placeholder="+91 XXXXX XXXXX" required>
+                  </div>
+                  <div class="form-group" style="grid-column:1/-1;">
+                    <label class="form-label">Address Line 1</label>
+                    <input type="text" class="form-control" id="ch-addr1" placeholder="House/Flat No., Street" required>
+                  </div>
+                  <div class="form-group" style="grid-column:1/-1;">
+                    <label class="form-label">Address Line 2 (Optional)</label>
+                    <input type="text" class="form-control" id="ch-addr2" placeholder="Area, Landmark">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">City</label>
+                    <input type="text" class="form-control" id="ch-city" placeholder="City" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">State</label>
+                    <select class="form-control" id="ch-state" required>
+                      <option value="">Select State</option>
+                      <option>Andhra Pradesh</option><option>Delhi</option>
+                      <option>Gujarat</option><option>Karnataka</option>
+                      <option>Kerala</option><option>Maharashtra</option>
+                      <option>Punjab</option><option>Rajasthan</option>
+                      <option>Tamil Nadu</option><option>Uttar Pradesh</option>
+                      <option>West Bengal</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">PIN Code</label>
+                    <input type="text" class="form-control" id="ch-pin" placeholder="6-digit PIN" maxlength="6" required>
+                  </div>
+                </div>
+                <div style="display:flex;gap:12px;margin-top:8px;">
+                  <button class="btn btn-primary" onclick="goToPayment()">Continue to Payment →</button>
+                  <button class="btn btn-outline" onclick="backToCart()">← Back to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Payment (initially hidden) -->
+            <div class="cart-panel hidden" id="payment-form">
+              <div class="cart-panel-header"><h4>💳 Payment Method</h4></div>
+              <div style="padding:24px;">
+                <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;">
+                  <label style="display:flex;align-items:center;gap:12px;padding:16px;border:2px solid var(--border);border-radius:var(--radius-md);cursor:pointer;transition:all 0.2s;">
+                    <input type="radio" name="payment" value="upi" checked style="accent-color:var(--primary);"> <span style="font-weight:600;">📱 UPI (Google Pay / PhonePe / Paytm)</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:12px;padding:16px;border:2px solid var(--border);border-radius:var(--radius-md);cursor:pointer;transition:all 0.2s;">
+                    <input type="radio" name="payment" value="card" style="accent-color:var(--primary);"> <span style="font-weight:600;">💳 Credit / Debit Card</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:12px;padding:16px;border:2px solid var(--border);border-radius:var(--radius-md);cursor:pointer;transition:all 0.2s;">
+                    <input type="radio" name="payment" value="netbanking" style="accent-color:var(--primary);"> <span style="font-weight:600;">🏦 Net Banking</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:12px;padding:16px;border:2px solid var(--border);border-radius:var(--radius-md);cursor:pointer;transition:all 0.2s;">
+                    <input type="radio" name="payment" value="cod" style="accent-color:var(--primary);"> <span style="font-weight:600;">🤑 Cash on Delivery</span>
+                  </label>
+                </div>
+                <div style="background:rgba(26,74,46,0.05);border-radius:var(--radius-md);padding:16px;margin-bottom:20px;font-size:0.85rem;color:var(--text-mid);">
+                  🔒 Your payment information is encrypted and secure. We do not store card details.
+                </div>
+                <div style="display:flex;gap:12px;">
+                  <button class="btn btn-primary" onclick="placeOrder()">🛒 Place Order</button>
+                  <button class="btn btn-outline" onclick="backToAddress()">← Back</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Summary (stays visible) -->
+          <div>
+            <div class="order-summary">
+              <h4>📋 Order Summary</h4>
+              <div id="checkout-summary"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Success -->
+  <div class="order-success" id="order-success">
+    <div class="success-card">
+      <div class="success-icon">🎉</div>
+      <h2 style="color:var(--primary-dark);margin-bottom:8px;">Order Placed!</h2>
+      <p style="margin-bottom:8px;">Your Ayurvedic products are on their way!</p>
+      <p style="font-weight:700;color:var(--primary);font-size:1.1rem;" id="success-order-id">Order #AYP-0000</p>
+      <div style="background:var(--cream);border-radius:var(--radius-md);padding:16px;margin:20px 0;font-size:0.88rem;color:var(--text-mid);">
+        <p>📦 Expected delivery: <strong>3-5 business days</strong></p>
+        <p style="margin-top:4px;">📧 Confirmation sent to your email</p>
+      </div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="user/dashboard.html" class="btn btn-primary">View My Orders</a>
+        <a href="products.html" class="btn btn-outline">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div id="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('navbar-container').innerHTML = getRootNavHTML('');
+    document.getElementById('footer-container').innerHTML = getFooterHTML(false);
+
+    let discount = 0;
+    const COUPONS = { 'AYUR10': 10, 'WELCOME15': 15, 'HEALTH20': 20 };
+
+    function renderCart() {
+      const cart = CART.get();
+      document.getElementById('item-count-badge').textContent = CART.count();
+      document.getElementById('checkout-btn').disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        document.getElementById('cart-items-list').innerHTML = `
+          <div class="empty-cart">
+            <div class="icon">🛒</div>
+            <h3>Your cart is empty</h3>
+            <p style="margin-bottom:24px;">Add Ayurvedic products to get started!</p>
+            <a href="products.html" class="btn btn-primary btn-lg">Browse Products →</a>
+          </div>`;
+        document.getElementById('summary-rows').innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-light);">Add items to see summary</div>';
+        document.getElementById('suggested-section').classList.add('hidden');
+        return;
+      }
+
+      document.getElementById('cart-items-list').innerHTML = cart.map(item => {
+        const p = AYURVEDA_DATA.products.find(pr => pr.id === item.id);
+        if (!p) return '';
+        return `
+        <div class="cart-item" id="cart-item-${p.id}">
+          <div class="cart-item-emoji">${p.emoji}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${p.name}</div>
+            <div class="cart-item-cat">${p.category} · ${p.quantity}</div>
+            <div class="cart-item-desc">${p.shortDesc}</div>
+          </div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="updateQty(${p.id}, ${item.qty - 1})">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="updateQty(${p.id}, ${item.qty + 1})">+</button>
+          </div>
+          <div class="cart-item-price">
+            <div class="item-total">₹${(p.price * item.qty).toLocaleString()}</div>
+            <div class="item-per">₹${p.price} each</div>
+          </div>
+          <button class="remove-item" onclick="removeItem(${p.id})" title="Remove">✕</button>
+        </div>`;
+      }).join('');
+
+      updateSummary();
+      renderSuggested(cart);
+    }
+
+    function updateSummary() {
+      const subtotal = CART.total();
+      const shipping = subtotal >= 499 ? 0 : 49;
+      const discountAmt = Math.round(subtotal * discount / 100);
+      const total = subtotal + shipping - discountAmt;
+      const savings = AYURVEDA_DATA.products.reduce((s, p) => {
+        const item = CART.get().find(i => i.id === p.id);
+        return s + (item && p.oldPrice ? (p.oldPrice - p.price) * item.qty : 0);
+      }, 0);
+
+      document.getElementById('summary-rows').innerHTML = `
+        <div class="summary-row"><span>Subtotal (${CART.count()} items)</span><span>₹${subtotal.toLocaleString()}</span></div>
+        ${savings > 0 ? `<div class="summary-row"><span>You Save</span><span class="savings">−₹${savings.toLocaleString()}</span></div>` : ''}
+        <div class="summary-row"><span>Delivery Charges</span><span>${shipping === 0 ? '<span style="color:#27ae60;font-weight:600;">FREE</span>' : '₹' + shipping}</span></div>
+        ${discountAmt > 0 ? `<div class="summary-row"><span>Coupon Discount (${discount}%)</span><span class="savings">−₹${discountAmt.toLocaleString()}</span></div>` : ''}
+        <div class="summary-row total"><span>Total Amount</span><span>₹${total.toLocaleString()}</span></div>
+        ${subtotal < 499 && subtotal > 0 ? `<p style="font-size:0.78rem;color:var(--saffron);margin-top:8px;">Add ₹${499-subtotal} more for FREE delivery! 🚚</p>` : ''}`;
+
+      // Checkout summary
+      document.getElementById('checkout-summary').innerHTML = document.getElementById('summary-rows').innerHTML;
+    }
+
+    function updateQty(id, qty) { CART.updateQty(id, qty); renderCart(); }
+    function removeItem(id) { CART.remove(id); renderCart(); showToast('Item removed from cart', 'info'); }
+    function clearCartConfirm() { if(confirm('Clear entire cart?')) { CART.clear(); renderCart(); } }
+
+    function applyCoupon() {
+      const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+      if (COUPONS[code]) {
+        discount = COUPONS[code];
+        updateSummary();
+        showToast(`✅ Coupon "${code}" applied! ${discount}% off!`, 'success');
+      } else {
+        showToast('Invalid coupon code. Try: AYUR10', 'error');
+      }
+    }
+
+    function renderSuggested(cart) {
+      const cartIds = cart.map(i => i.id);
+      const suggested = AYURVEDA_DATA.products.filter(p => !cartIds.includes(p.id)).slice(0, 4);
+      document.getElementById('suggested-section').classList.remove('hidden');
+      document.getElementById('suggested-products').innerHTML = suggested.map(p => renderProductCard(p, false)).join('');
+    }
+
+    function startCheckout() {
+      if (!AUTH.isLoggedIn()) {
+        if (confirm('Please login to checkout. Go to login page?')) window.location.href = 'login.html';
+        return;
+      }
+      document.getElementById('cart-view').style.display = 'none';
+      document.getElementById('checkout-view').classList.add('active');
+      // Pre-fill name
+      const s = AUTH.getSession();
+      if (s) document.getElementById('ch-name').value = s.name;
+    }
+
+    function backToCart() {
+      document.getElementById('cart-view').style.display = 'block';
+      document.getElementById('checkout-view').classList.remove('active');
+    }
+
+    function goToPayment() {
+      const name = document.getElementById('ch-name').value;
+      const phone = document.getElementById('ch-phone').value;
+      const addr = document.getElementById('ch-addr1').value;
+      const city = document.getElementById('ch-city').value;
+      const state = document.getElementById('ch-state').value;
+      const pin = document.getElementById('ch-pin').value;
+      if (!name || !phone || !addr || !city || !state || !pin) { showToast('Please fill all required fields', 'error'); return; }
+      document.getElementById('addr-form').classList.add('hidden');
+      document.getElementById('payment-form').classList.remove('hidden');
+      document.getElementById('step-2').classList.remove('active'); document.getElementById('step-2').classList.add('done'); document.getElementById('step-2').querySelector('.step-num').textContent = '✓';
+      document.getElementById('step-3').classList.add('active');
+    }
+
+    function backToAddress() {
+      document.getElementById('payment-form').classList.add('hidden');
+      document.getElementById('addr-form').classList.remove('hidden');
+      document.getElementById('step-3').classList.remove('active');
+      document.getElementById('step-2').classList.remove('done'); document.getElementById('step-2').classList.add('active'); document.getElementById('step-2').querySelector('.step-num').textContent = '2';
+    }
+
+    function placeOrder() {
+      const orderId = 'AYP-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('success-order-id').textContent = 'Order #' + orderId;
+      CART.clear();
+      document.getElementById('order-success').classList.add('show');
+    }
+
+    renderCart();
+    initScrollAnimations();
+  </script>
+</body>
+</html>
